@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Campus Mart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+        * {
+            font-family: 'DM Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
+                        <i class="fas fa-store text-white text-lg"></i>
+                    </div>
+                    <span class="font-bold text-xl hidden sm:inline text-gray-900">Campus<span class="text-amber-500">Mart</span></span>
+                </a>
+                <a href="register.html" class="text-sm font-medium text-gray-600 hover:text-gray-900">Don't have an account? <span class="text-amber-500">Sign Up</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Container -->
+    <div class="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-12">
+        <div class="w-full max-w-md">
+            <!-- Card -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 space-y-6">
+                <!-- Header -->
+                <div class="space-y-2 text-center">
+                    <h1 class="text-3xl font-bold text-gray-900">Welcome Back</h1>
+                    <p class="text-gray-500">Sign in to your Campus Mart account</p>
+                </div>
+
+                <!-- Form -->
+                <form id="loginForm" class="space-y-4">
+                    <!-- Email Input -->
+                    <div class="space-y-2">
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email"
+                            placeholder="you@example.com" 
+                            class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none transition"
+                            required
+                        >
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="space-y-2">
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password"
+                            placeholder="••••••••" 
+                            class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none transition"
+                            required
+                        >
+                    </div>
+
+                    <!-- Remember & Forgot -->
+                    <div class="flex items-center justify-between text-sm">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded border-gray-300" />
+                            <span class="text-gray-600">Remember me</span>
+                        </label>
+                        <a href="#" class="text-amber-600 hover:text-amber-700 font-medium">Forgot Password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button 
+                        type="submit" 
+                        class="w-full bg-black text-white py-3 rounded-lg font-bold hover:bg-gray-900 transition duration-300 flex items-center justify-center gap-2"
+                    >
+                        <span>Sign In</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-200"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                    </div>
+                </div>
+
+                <!-- Social Login -->
+                <div class="grid grid-cols-2 gap-4">
+                    <button class="flex items-center justify-center gap-2 px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+                        <i class="fab fa-google text-red-500"></i>
+                        <span class="text-sm font-medium hidden sm:inline">Google</span>
+                    </button>
+                    <button class="flex items-center justify-center gap-2 px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+                        <i class="fab fa-github"></i>
+                        <span class="text-sm font-medium hidden sm:inline">GitHub</span>
+                    </button>
+                </div>
+
+                <!-- Footer -->
+                <p class="text-center text-gray-600 text-sm">
+                    New to Campus Mart? 
+                    <a href="register.html" class="text-amber-600 hover:text-amber-700 font-bold">Create account</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ensure user is not already logged in
+            if (!auth.ensureNotLoggedIn()) {
+                return;
+            }
+
+            const loginForm = document.getElementById('loginForm');
+
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+
+                // Validate
+                if (!utils.validateEmail(email)) {
+                    utils.showToast('Please enter a valid email address', 'warning');
+                    return;
+                }
+
+                if (!utils.validatePassword(password)) {
+                    utils.showToast('Password must be at least 8 characters', 'warning');
+                    return;
+                }
+
+                try {
+                    utils.showLoader('Signing in...');
+                    const response = await api.login(email, password);
+                    utils.hideLoader();
+                    utils.showToast('Successfully signed in!', 'success');
+                    
+                    // Redirect based on role
+                    setTimeout(() => {
+                        const user = auth.getCurrentUser();
+                        console.log('Logged in as:', user);
+                        if (user && user.role === 'ADMIN') {
+                            window.location.href = 'admin-dashboard.html';
+                        } else if (user && user.role === 'SELLER') {
+                            window.location.href = 'seller-dashboard.html';
+                        } else {
+                            window.location.href = 'dashboard.html';
+                        }
+                    }, 500);
+                } catch (error) {
+                    utils.hideLoader();
+                    utils.showToast(error.message || 'Login failed', 'error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

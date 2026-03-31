@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Details - Campus Mart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+        * { font-family: 'DM Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
+                        <i class="fas fa-store text-white text-lg"></i>
+                    </div>
+                    <span class="font-bold text-xl hidden sm:inline text-gray-900">Campus<span class="text-amber-500">Mart</span></span>
+                </a>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="listings.html" class="text-gray-600 hover:text-gray-900 transition">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Listings
+                    </a>
+                    <div id="authButtons" class="flex items-center space-x-4">
+                        <a href="login.html" class="text-gray-600 hover:text-gray-900">Login</a>
+                        <a href="register.html" class="bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700">Sign Up</a>
+                    </div>
+                    <div id="userMenu" class="flex items-center space-x-4 hidden">
+                        <a href="cart.html" class="text-gray-600 hover:text-amber-600" id="nav-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                        </a>
+                        <a href="profile.html" class="flex items-center space-x-2 text-gray-700 hover:text-amber-500 transition">
+                            <i class="fas fa-user-circle text-2xl"></i>
+                            <span id="userName" class="font-medium hidden sm:inline"></span>
+                        </a>
+                        <button onclick="auth.logout()" class="text-red-500 hover:text-red-600 transition">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex items-center gap-2 text-sm text-gray-600">
+            <a href="index.html" class="hover:text-amber-600">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="listings.html" class="hover:text-amber-600">Listings</a>
+            <i class="fas fa-chevron-right"></i>
+            <span id="breadcrumbTitle" class="text-gray-900 font-medium">Item</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div id="loadingState" class="text-center py-16">
+            <i class="fas fa-spinner fa-spin text-amber-500 text-5xl mb-4"></i>
+            <p class="text-gray-600">Loading item details...</p>
+        </div>
+
+        <div id="itemContent" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Images Section -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-lg overflow-hidden border border-gray-200">
+                        <div class="relative bg-gray-200 h-96 md:h-[500px]">
+                            <img id="mainImage" src="" alt="Product" class="w-full h-full object-cover">
+                            <button id="wishlistBtn" onclick="toggleWishlist()" class="absolute top-4 right-4 bg-white rounded-full p-3 shadow-lg hover:shadow-xl transition cursor-pointer">
+                                <i class="far fa-heart text-gray-400 text-lg"></i>
+                            </button>
+                            <div id="soldBadge" class="hidden absolute inset-0 bg-black/50 flex items-center justify-center">
+                                <span class="text-white font-bold text-3xl">SOLD</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div id="thumbnailGallery" class="flex gap-2 overflow-x-auto"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Details Section -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-lg p-6 border border-gray-200 sticky top-28">
+                        <h1 id="itemTitle" class="text-2xl md:text-3xl font-bold text-gray-900 mb-3"></h1>
+                        <p id="itemPrice" class="text-3xl font-bold text-amber-600 mb-4"></p>
+
+                        <div class="flex gap-3 mb-6">
+                            <span id="conditionBadge" class="px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full"></span>
+                            <span id="categoryBadge" class="px-3 py-1 bg-gray-100 text-gray-800 text-sm font-medium rounded-full capitalize"></span>
+                        </div>
+
+                        <!-- seller Info -->
+                        <div class="border-y border-gray-200 py-4 mb-4">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <p class="text-sm text-gray-600 mb-1">Seller</p>
+                                    <p id="sellerName" class="font-bold text-gray-900"></p>
+                                </div>
+                                <div class="w-16 h-16 bg-gray-300 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-600 text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span id="rating" class="font-bold text-gray-900"></span>
+                                <span id="reviewCount" class="text-sm text-gray-600"></span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <button onclick="messageVendor()" class="w-full mb-3 px-4 py-3 border-2 border-amber-600 text-amber-600 font-bold rounded-lg hover:bg-amber-50 transition">
+                            <i class="fas fa-envelope mr-2"></i>Message Seller
+                        </button>
+                        
+                        <!-- Student Actions -->
+                        <div id="student-actions">
+                            <button id="addToCartBtn" onclick="addToCart()" class="w-full mb-3 px-4 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 transition">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                            <button onclick="buyNow()" class="w-full px-4 py-3 bg-amber-600 text-white font-bold rounded-lg hover:bg-amber-700 transition">
+                                <i class="fas fa-bolt mr-2"></i>Buy Now
+                            </button>
+                        </div>
+                        
+                        <!-- Guest Actions (shown to non-logged in users) -->
+                        <div id="guest-actions" class="hidden">
+                            <a href="login.html" class="block w-full mb-3 px-4 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 transition text-center">
+                                <i class="fas fa-sign-in-alt mr-2"></i>Login to Add to Cart
+                            </a>
+                            <a href="login.html" class="block w-full px-4 py-3 bg-amber-600 text-white font-bold rounded-lg hover:bg-amber-700 transition text-center">
+                                <i class="fas fa-sign-in-alt mr-2"></i>Login to Buy
+                            </a>
+                        </div>
+                        
+                        <!-- Seller Message (shown to sellers) -->
+                        <div id="seller-notice" class="hidden p-4 bg-blue-50 rounded-lg text-center">
+                            <i class="fas fa-info-circle text-blue-500 mb-2"></i>
+                            <p class="text-sm text-blue-700">As a seller, you cannot purchase items</p>
+                        </div>
+
+                        <!-- Key Info -->
+                        <div class="mt-6 space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Item Status</span>
+                                <span id="status" class="font-medium text-gray-900"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Posted</span>
+                                <span id="postedDate" class="font-medium text-gray-900"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Location</span>
+                                <span id="location" class="font-medium text-gray-900"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description Section -->
+            <div class="mt-8 bg-white rounded-lg p-8 border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Item Description</h2>
+                <p id="itemDescription" class="text-gray-600 leading-relaxed mb-6"></p>
+                
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Details</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <p class="text-sm text-gray-600 mb-2">Condition</p>
+                        <p id="detailCondition" class="font-bold text-gray-900 capitalize"></p>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <p class="text-sm text-gray-600 mb-2">Category</p>
+                        <p id="detailCategory" class="font-bold text-gray-900 capitalize"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        let currentListing = null;
+        let isInWishlist = false;
+
+        const user = auth.getCurrentUser();
+
+        // Update UI based on auth
+        if (user) {
+            document.getElementById('authButtons').classList.add('hidden');
+            document.getElementById('userMenu').classList.remove('hidden');
+            document.getElementById('userName').textContent = user.name?.split(' ')[0] || 'User';
+            
+            // For sellers - hide buy buttons
+            if (user.role === 'SELLER') {
+                document.getElementById('nav-cart').classList.add('hidden');
+                document.getElementById('student-actions').classList.add('hidden');
+                document.getElementById('seller-notice').classList.remove('hidden');
+            }
+        } else {
+            // Guest users - show login prompts
+            document.getElementById('student-actions').classList.add('hidden');
+            document.getElementById('guest-actions').classList.remove('hidden');
+        }
+
+        // Get listing ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const listingId = parseInt(params.get('id'));
+
+        async function loadListing() {
+            if (!listingId || isNaN(listingId)) {
+                utils.showToast('Invalid listing', 'error');
+                window.location.href = 'listings.html';
+                return;
+            }
+
+            try {
+                const listing = await api.getListing(listingId);
+                currentListing = listing;
+                
+                if (!listing || !listing.id) {
+                    utils.showToast('Listing not found', 'error');
+                    window.location.href = 'listings.html';
+                    return;
+                }
+                
+                // Check if it's sold
+                if (listing.status !== 'active') {
+                    document.getElementById('soldBadge').classList.remove('hidden');
+                    document.getElementById('addToCartBtn').disabled = true;
+                    document.getElementById('addToCartBtn').classList.add('opacity-50', 'cursor-not-allowed');
+                }
+
+                // Populate details
+                document.getElementById('itemTitle').textContent = listing.title;
+                document.getElementById('breadcrumbTitle').textContent = listing.title;
+                document.getElementById('itemPrice').textContent = `$${parseFloat(listing.price || 0).toFixed(2)}`;
+                document.getElementById('sellerName').textContent = listing.sellerName || 'Unknown Seller';
+                document.getElementById('conditionBadge').textContent = listing.conditionStatus || 'Good';
+                document.getElementById('categoryBadge').textContent = listing.category || 'Other';
+                document.getElementById('rating').textContent = (listing.sellerRating || 0).toFixed(1);
+                document.getElementById('reviewCount').textContent = '(0 reviews)';
+                document.getElementById('itemDescription').textContent = listing.description || 'No description provided';
+                document.getElementById('detailCondition').textContent = listing.conditionStatus || 'Good';
+                document.getElementById('detailCategory').textContent = listing.category || 'Other';
+                document.getElementById('status').textContent = listing.status === 'active' ? 'Available' : 'Sold';
+                document.getElementById('location').textContent = listing.location || 'Campus Area';
+
+                // Format date
+                if (listing.createdAt) {
+                    const date = new Date(listing.createdAt);
+                    document.getElementById('postedDate').textContent = date.toLocaleDateString();
+                }
+
+                // Set main image
+                let images = [];
+                if (listing.images && listing.images.length > 0) {
+                    images = listing.images;
+                } else if (listing.imagesJson) {
+                    try {
+                        images = JSON.parse(listing.imagesJson);
+                    } catch (e) {}
+                }
+                
+                const placeholderImg = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=400&fit=crop';
+                
+                if (images.length > 0) {
+                    document.getElementById('mainImage').src = images[0];
+                    
+                    // Populate thumbnails
+                    const gallery = document.getElementById('thumbnailGallery');
+                    gallery.innerHTML = images.map((img, i) => `
+                        <img src="${img}" alt="Thumbnail ${i+1}" onclick="changeImage(this.src)" class="h-16 w-16 object-cover rounded cursor-pointer border-2 border-transparent hover:border-amber-500 ${i === 0 ? 'border-amber-500' : ''}">
+                    `).join('');
+                } else {
+                    document.getElementById('mainImage').src = placeholderImg;
+                }
+
+                // Check if in wishlist (students only)
+                if (user && user.role === 'STUDENT') {
+                    await checkWishlist();
+                }
+
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('itemContent').classList.remove('hidden');
+            } catch (error) {
+                console.error('Error loading listing:', error);
+                utils.showToast('Failed to load listing details', 'error');
+            }
+        }
+
+        async function checkWishlist() {
+            try {
+                const wishlist = await api.getWishlist();
+                isInWishlist = wishlist.some(item => item.listingId === listingId);
+                updateWishlistButton();
+            } catch (error) {
+                console.error('Error checking wishlist:', error);
+            }
+        }
+
+        function updateWishlistButton() {
+            const btn = document.getElementById('wishlistBtn');
+            const icon = btn.querySelector('i');
+            if (isInWishlist) {
+                icon.classList.remove('far');
+                icon.classList.add('fas', 'text-red-500');
+            } else {
+                icon.classList.remove('fas', 'text-red-500');
+                icon.classList.add('far');
+            }
+        }
+
+        function changeImage(src) {
+            document.getElementById('mainImage').src = src;
+            // Update thumbnail selection
+            document.querySelectorAll('#thumbnailGallery img').forEach(img => {
+                img.classList.remove('border-amber-500');
+                if (img.src === src) {
+                    img.classList.add('border-amber-500');
+                }
+            });
+        }
+
+        async function toggleWishlist() {
+            if (!auth.isLoggedIn()) {
+                utils.showToast('Please login to save items', 'warning');
+                setTimeout(() => window.location.href = 'login.html', 1000);
+                return;
+            }
+
+            try {
+                if (isInWishlist) {
+                    // Find wishlist item ID and remove
+                    const wishlist = await api.getWishlist();
+                    const item = wishlist.find(w => w.listingId === listingId);
+                    if (item) {
+                        await api.removeFromWishlist(item.id);
+                        isInWishlist = false;
+                        utils.showToast('Removed from wishlist', 'success');
+                    }
+                } else {
+                    await api.addToWishlist(listingId);
+                    isInWishlist = true;
+                    utils.showToast('Added to wishlist!', 'success');
+                }
+                updateWishlistButton();
+            } catch (error) {
+                console.error('Error toggling wishlist:', error);
+                utils.showToast('Failed to update wishlist', 'error');
+            }
+        }
+
+        async function addToCart() {
+            const currentUser = auth.getCurrentUser();
+            if (!currentUser) {
+                utils.showToast('Please login to add items to cart', 'warning');
+                setTimeout(() => window.location.href = 'login.html', 1000);
+                return;
+            }
+
+            if (currentUser.role === 'SELLER') {
+                utils.showToast('Sellers cannot purchase items', 'warning');
+                return;
+            }
+
+            try {
+                await api.addToCart(listingId);
+                utils.showToast('Added to cart!', 'success');
+                setTimeout(() => window.location.href = 'cart.html', 1000);
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                utils.showToast('Failed to add to cart: ' + error.message, 'error');
+            }
+        }
+
+        function buyNow() {
+            const currentUser = auth.getCurrentUser();
+            if (!currentUser) {
+                utils.showToast('Please login to buy items', 'warning');
+                setTimeout(() => window.location.href = 'login.html', 1000);
+                return;
+            }
+
+            if (currentUser.role === 'SELLER') {
+                utils.showToast('Sellers cannot purchase items', 'warning');
+                return;
+            }
+
+            addToCart();
+        }
+
+        function messageVendor() {
+            if (!auth.isLoggedIn()) {
+                utils.showToast('Please login to message sellers', 'warning');
+                setTimeout(() => window.location.href = 'login.html', 1000);
+                return;
+            }
+            window.location.href = `chat.html?sellerId=${currentListing.userId}&listingId=${listingId}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadListing);
+    </script>
+</body>
+</html>

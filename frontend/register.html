@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Campus Mart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+        * {
+            font-family: 'DM Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
+                        <i class="fas fa-store text-white text-lg"></i>
+                    </div>
+                    <span class="font-bold text-xl hidden sm:inline text-gray-900">Campus<span class="text-amber-500">Mart</span></span>
+                </a>
+                <a href="login.html" class="text-sm font-medium text-gray-600 hover:text-gray-900">Already have an account? <span class="text-amber-500">Sign In</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Register Container -->
+    <div class="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-12">
+        <div class="w-full max-w-md">
+            <!-- Card -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 space-y-6">
+                <!-- Header -->
+                <div class="space-y-2 text-center">
+                    <h1 class="text-3xl font-bold text-gray-900">Create Account</h1>
+                    <p class="text-gray-500">Join the Campus Mart community</p>
+                </div>
+
+                <!-- Form -->
+                <form id="registerForm" class="space-y-4">
+                    <!-- Full Name Input -->
+                    <div class="space-y-2">
+                        <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name"
+                            placeholder="John Doe" 
+                            class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none transition"
+                            required
+                        >
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="space-y-2">
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email"
+                            placeholder="you@example.com" 
+                            class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none transition"
+                            required
+                        >
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="space-y-2">
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password"
+                            placeholder="••••••••" 
+                            class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none transition"
+                            required
+                        >
+                        <p class="text-xs text-gray-500">At least 8 characters</p>
+                    </div>
+
+                    <!-- Confirm Password Input -->
+                    <div class="space-y-2">
+                        <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword"
+                            placeholder="••••••••" 
+                            class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none transition"
+                            required
+                        >
+                    </div>
+
+                    <!-- Role Selection -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-gray-700">I want to</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="role" value="STUDENT" class="peer sr-only" checked>
+                                <div class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 transition-all">
+                                    <i class="fas fa-graduation-cap text-2xl text-amber-500 mb-2 block"></i>
+                                    <span class="font-semibold text-gray-900">Buy Items</span>
+                                    <p class="text-xs text-gray-500 mt-1">As a Student</p>
+                                </div>
+                            </label>
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="role" value="SELLER" class="peer sr-only">
+                                <div class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 transition-all">
+                                    <i class="fas fa-store text-2xl text-amber-500 mb-2 block"></i>
+                                    <span class="font-semibold text-gray-900">Sell Items</span>
+                                    <p class="text-xs text-gray-500 mt-1">As a Seller</p>
+                                </div>
+                            </label>
+                        </div>
+                        <p id="seller-note" class="text-xs text-amber-600 mt-2 hidden">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Seller accounts require admin approval before you can post items.
+                        </p>
+                    </div>
+
+                    <!-- Terms Agreement -->
+                    <label class="flex items-start space-x-3 cursor-pointer">
+                        <input type="checkbox" id="terms" name="terms" class="w-4 h-4 rounded border-gray-300 mt-1" required />
+                        <span class="text-sm text-gray-600">
+                            I agree to the <a href="#" class="text-amber-600 hover:text-amber-700 font-medium">Terms of Service</a> and <a href="#" class="text-amber-600 hover:text-amber-700 font-medium">Privacy Policy</a>
+                        </span>
+                    </label>
+
+                    <!-- Submit Button -->
+                    <button 
+                        type="submit" 
+                        class="w-full bg-black text-white py-3 rounded-lg font-bold hover:bg-gray-900 transition duration-300 flex items-center justify-center gap-2"
+                    >
+                        <span>Create Account</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-200"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-2 bg-white text-gray-500">Or sign up with</span>
+                    </div>
+                </div>
+
+                <!-- Social Signup -->
+                <div class="grid grid-cols-2 gap-4">
+                    <button class="flex items-center justify-center gap-2 px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+                        <i class="fab fa-google text-red-500"></i>
+                        <span class="text-sm font-medium hidden sm:inline">Google</span>
+                    </button>
+                    <button class="flex items-center justify-center gap-2 px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+                        <i class="fab fa-github"></i>
+                        <span class="text-sm font-medium hidden sm:inline">GitHub</span>
+                    </button>
+                </div>
+
+                <!-- Footer -->
+                <p class="text-center text-gray-600 text-sm">
+                    Already have an account? 
+                    <a href="login.html" class="text-amber-600 hover:text-amber-700 font-bold">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        // Ensure user is not already logged in
+        auth.ensureNotLoggedIn();
+
+        const registerForm = document.getElementById('registerForm');
+        const sellerNote = document.getElementById('seller-note');
+
+        // Show/hide seller note based on role selection
+        document.querySelectorAll('input[name="role"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.value === 'SELLER') {
+                    sellerNote.classList.remove('hidden');
+                } else {
+                    sellerNote.classList.add('hidden');
+                }
+            });
+        });
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            const role = document.querySelector('input[name="role"]:checked').value;
+
+            // Validate
+            if (!name.trim()) {
+                utils.showToast('Please enter your full name', 'warning');
+                return;
+            }
+
+            if (!utils.validateEmail(email)) {
+                utils.showToast('Please enter a valid email address', 'warning');
+                return;
+            }
+
+            if (!utils.validatePassword(password)) {
+                utils.showToast('Password must be at least 8 characters', 'warning');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                utils.showToast('Passwords do not match', 'warning');
+                return;
+            }
+
+            if (!terms) {
+                utils.showToast('Please agree to the terms and conditions', 'warning');
+                return;
+            }
+
+            try {
+                utils.showLoader('Creating account...');
+                const response = await api.register(name, email, password, role);
+                utils.hideLoader();
+                
+                if (role === 'SELLER') {
+                    utils.showToast('Account created! Awaiting admin approval to sell items.', 'success');
+                    auth.logout();
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                } else {
+                    utils.showToast('Account created successfully!', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 500);
+                }
+            } catch (error) {
+                utils.hideLoader();
+                utils.showToast(error.message || 'Registration failed', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

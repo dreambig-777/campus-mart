@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Campus Mart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+        * { font-family: 'DM Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
+                        <i class="fas fa-store text-white text-lg"></i>
+                    </div>
+                    <span class="font-bold text-xl hidden sm:inline text-gray-900">Campus<span class="text-amber-500">Mart</span></span>
+                </a>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="listings.html" class="text-gray-600 hover:text-gray-900 transition">
+                        <i class="fas fa-search mr-2"></i>Browse
+                    </a>
+                    <div class="flex items-center space-x-4">
+                        <a href="cart.html" class="text-gray-600 hover:text-amber-600">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                        </a>
+                        <a href="wishlist.html" class="text-gray-600 hover:text-red-500">
+                            <i class="fas fa-heart text-xl"></i>
+                        </a>
+                        <a href="chat.html" class="relative text-gray-600 hover:text-gray-900">
+                            <i class="fas fa-comments text-xl"></i>
+                            <span id="unreadBadge" class="hidden absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                        </a>
+                        <a href="profile.html" class="flex items-center space-x-2 text-gray-700 hover:text-amber-500 transition">
+                            <i class="fas fa-user-circle text-2xl"></i>
+                            <span id="userName" class="font-medium hidden sm:inline"></span>
+                        </a>
+                        <button onclick="auth.logout()" class="text-red-500 hover:text-red-600 transition">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">Welcome back, <span id="firstName" class="text-amber-600"></span>! 👋</h1>
+            <p class="text-gray-600">Here's what's happening in your Campus Mart account</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-gray-600 font-medium">Cart Items</h3>
+                    <i class="fas fa-shopping-cart text-amber-500 text-xl"></i>
+                </div>
+                <p class="text-3xl font-bold text-gray-900" id="cartItems">0</p>
+                <p class="text-sm text-gray-500 mt-2">Items in your cart</p>
+            </div>
+
+            <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-gray-600 font-medium">Saved Items</h3>
+                    <i class="fas fa-heart text-red-500 text-xl"></i>
+                </div>
+                <p class="text-3xl font-bold text-gray-900" id="savedItems">0</p>
+                <p class="text-sm text-gray-500 mt-2">Items in wishlist</p>
+            </div>
+
+            <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-gray-600 font-medium">Your Orders</h3>
+                    <i class="fas fa-shopping-bag text-blue-500 text-xl"></i>
+                </div>
+                <p class="text-3xl font-bold text-gray-900" id="totalOrders">0</p>
+                <p class="text-sm text-gray-500 mt-2">Items ordered</p>
+            </div>
+
+            <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-gray-600 font-medium">Unread Messages</h3>
+                    <i class="fas fa-comments text-purple-500 text-xl"></i>
+                </div>
+                <p class="text-3xl font-bold text-gray-900" id="unreadMessages">0</p>
+                <p class="text-sm text-gray-500 mt-2">New conversations</p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-lg p-8 shadow-sm border border-gray-100 mb-12">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Quick Actions</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <a href="listings.html" class="flex items-center gap-4 p-4 border border-gray-200 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-search text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-900">Browse Items</p>
+                        <p class="text-sm text-gray-500">Find what you need</p>
+                    </div>
+                </a>
+
+                <a href="cart.html" class="flex items-center gap-4 p-4 border border-gray-200 rounded-lg hover:border-amber-500 hover:bg-amber-50 transition">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-shopping-cart text-amber-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-900">View Cart</p>
+                        <p class="text-sm text-gray-500">Checkout items</p>
+                    </div>
+                </a>
+
+                <a href="wishlist.html" class="flex items-center gap-4 p-4 border border-gray-200 rounded-lg hover:border-red-500 hover:bg-red-50 transition">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-heart text-red-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-900">Wishlist</p>
+                        <p class="text-sm text-gray-500">Saved items</p>
+                    </div>
+                </a>
+
+                <a href="chat.html" class="flex items-center gap-4 p-4 border border-gray-200 rounded-lg hover:border-purple-500 hover:bg-purple-50 transition">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-comments text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-900">Messages</p>
+                        <p class="text-sm text-gray-500">View conversations</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-lg p-8 shadow-sm border border-gray-100 mb-12">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Recent Activity</h2>
+            <div id="activityList" class="space-y-4">
+                <div class="text-center py-12">
+                    <i class="fas fa-spinner fa-spin text-amber-500 text-4xl mb-4 block"></i>
+                    <p class="text-gray-500 font-medium">Loading activity...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Browse Categories -->
+        <div class="bg-white rounded-lg p-8 shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Browse Categories</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="categoriesGrid">
+                <div class="text-center py-8 text-gray-500"><i class="fas fa-spinner fa-spin mr-2"></i>Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        const user = auth.getCurrentUser();
+        
+        if (!user) {
+            window.location.href = 'login.html';
+        } else {
+            // Redirect based on role
+            if (user.role === 'ADMIN') {
+                window.location.href = 'admin-dashboard.html';
+                return;
+            } else if (user.role === 'SELLER') {
+                window.location.href = 'seller-dashboard.html';
+                return;
+            }
+            // Student - show dashboard
+            document.getElementById('userName').textContent = user.name?.split(' ')[0] || 'User';
+            document.getElementById('firstName').textContent = user.name?.split(' ')[0] || 'User';
+        }
+
+        async function loadDashboardData() {
+            try {
+                const [cart, wishlist, messages, orders, categories] = await Promise.all([
+                    api.getCart().catch(() => []),
+                    api.getWishlist().catch(() => []),
+                    api.getUnreadMessages().catch(() => []),
+                    api.getOrders().catch(() => []),
+                    api.getCategories().catch(() => [])
+                ]);
+                
+                document.getElementById('cartItems').textContent = cart.length || 0;
+                document.getElementById('savedItems').textContent = wishlist.length || 0;
+                document.getElementById('totalOrders').textContent = orders.length || 0;
+                document.getElementById('unreadMessages').textContent = messages.length || 0;
+                
+                const unreadBadge = document.getElementById('unreadBadge');
+                if (messages.length > 0) {
+                    unreadBadge.classList.remove('hidden');
+                    unreadBadge.textContent = messages.length;
+                }
+
+                loadRecentActivity(wishlist, orders);
+                loadCategories(categories);
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        function loadRecentActivity(wishlist, orders) {
+            const activities = [];
+            
+            if (orders && orders.length > 0) {
+                orders.slice(0, 5).forEach(order => {
+                    activities.push({
+                        icon: 'fa-shopping-bag',
+                        color: 'bg-green-100 text-green-600',
+                        message: `Order placed - Total: $${parseFloat(order.totalAmount || 0).toFixed(2)}`,
+                        time: order.createdAt
+                    });
+                });
+            }
+
+            if (wishlist && wishlist.length > 0) {
+                wishlist.slice(0, 3).forEach(item => {
+                    activities.push({
+                        icon: 'fa-heart',
+                        color: 'bg-red-100 text-red-600',
+                        message: `Saved: ${item.listingTitle || 'Item'}`,
+                        time: item.createdAt
+                    });
+                });
+            }
+
+            const container = document.getElementById('activityList');
+            
+            if (activities.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-inbox text-gray-400 text-4xl mb-4 block"></i>
+                        <p class="text-gray-500 font-medium">No recent activity yet</p>
+                        <a href="listings.html" class="inline-block mt-4 text-amber-600 hover:text-amber-700 font-medium">
+                            Browse listings to get started
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = activities.slice(0, 5).map(activity => `
+                <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center ${activity.color}">
+                        <i class="fas ${activity.icon}"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm text-gray-900">${activity.message}</p>
+                        <p class="text-xs text-gray-500">${formatDate(activity.time)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadCategories(categories) {
+            const container = document.getElementById('categoriesGrid');
+            const icons = {
+                'Textbooks': 'fa-book',
+                'Electronics': 'fa-laptop',
+                'Furniture': 'fa-couch',
+                'Clothing': 'fa-tshirt',
+                'Services': 'fa-hand-sparkles',
+                'Freebies': 'fa-gift',
+                'Sports': 'fa-futbol',
+                'Other': 'fa-ellipsis-h'
+            };
+            const colors = ['bg-amber-100 text-amber-600', 'bg-blue-100 text-blue-600', 'bg-green-100 text-green-600', 
+                           'bg-purple-100 text-purple-600', 'bg-red-100 text-red-600', 'bg-pink-100 text-pink-600',
+                           'bg-indigo-100 text-indigo-600', 'bg-gray-100 text-gray-600'];
+
+            if (!categories || categories.length === 0) {
+                container.innerHTML = '<p class="col-span-full text-center py-8 text-gray-500">No categories available</p>';
+                return;
+            }
+
+            container.innerHTML = categories.map((cat, index) => `
+                <a href="listings.html?category=${encodeURIComponent(cat.name)}" class="flex flex-col items-center p-6 border border-gray-200 rounded-lg hover:border-amber-500 hover:bg-amber-50 transition">
+                    <div class="w-14 h-14 rounded-full ${colors[index % colors.length]} flex items-center justify-center mb-3">
+                        <i class="fas ${icons[cat.name] || 'fa-folder'} text-2xl"></i>
+                    </div>
+                    <p class="font-medium text-gray-900">${cat.name}</p>
+                </a>
+            `).join('');
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return 'N/A';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString() + ' at ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+
+        document.addEventListener('DOMContentLoaded', loadDashboardData);
+    </script>
+</body>
+</html>

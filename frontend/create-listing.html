@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Listing - Campus Mart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+        * {
+            font-family: 'DM Sans', sans-serif;
+        }
+        .upload-area {
+            border: 2px dashed #e5e7eb;
+            border-radius: 8px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .upload-area:hover {
+            border-color: #b45309;
+            background-color: #f0fdf4;
+        }
+        .upload-area.dragover {
+            border-color: #b45309;
+            background-color: #f0fdf4;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
+                        <i class="fas fa-store text-white text-lg"></i>
+                    </div>
+                    <span class="font-bold text-xl hidden sm:inline text-gray-900">Campus<span class="text-amber-500">Mart</span></span>
+                </a>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="seller-dashboard.html" class="text-gray-600 hover:text-gray-900 transition">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+                    </a>
+                    <div id="userMenu" class="flex items-center space-x-4">
+                        <a href="profile.html" class="flex items-center space-x-2 text-gray-700 hover:text-amber-500 transition">
+                            <i class="fas fa-user-circle text-2xl"></i>
+                            <span id="userName" class="font-medium hidden sm:inline"></span>
+                        </a>
+                        <button onclick="auth.logout()" class="text-red-500 hover:text-red-600 transition">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">Create a New Listing</h1>
+            <p class="text-gray-600">Fill in the details below to get your item listed on Campus Mart</p>
+        </div>
+
+        <!-- Form -->
+        <form id="createListingForm" class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+            <!-- Progress Steps -->
+            <div class="mb-8 flex gap-4">
+                <div class="flex-1">
+                    <div class="w-8 h-8 mx-auto bg-amber-600 text-white rounded-full flex items-center justify-center font-bold mb-2">1</div>
+                    <p class="text-sm text-gray-600 text-center">Basic Info</p>
+                </div>
+                <div class="flex-1">
+                    <div class="w-8 h-8 mx-auto bg-gray-300 text-gray-600 rounded-full flex items-center justify-center font-bold mb-2">2</div>
+                    <p class="text-sm text-gray-600 text-center">Photos</p>
+                </div>
+                <div class="flex-1">
+                    <div class="w-8 h-8 mx-auto bg-gray-300 text-gray-600 rounded-full flex items-center justify-center font-bold mb-2">3</div>
+                    <p class="text-sm text-gray-600 text-center">Pricing</p>
+                </div>
+                <div class="flex-1">
+                    <div class="w-8 h-8 mx-auto bg-gray-300 text-gray-600 rounded-full flex items-center justify-center font-bold mb-2">4</div>
+                    <p class="text-sm text-gray-600 text-center">Review</p>
+                </div>
+            </div>
+
+            <!-- Section 1: Basic Information -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Item Details</h2>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Item Title *</label>
+                    <input 
+                        type="text" 
+                        id="title" 
+                        name="title" 
+                        placeholder="e.g., MacBook Pro 13-inch M1" 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        required
+                    >
+                    <p class="text-xs text-gray-500 mt-1">Be specific to help buyers find your item</p>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Description *</label>
+                    <textarea 
+                        id="description" 
+                        name="description" 
+                        placeholder="Describe your item in detail. Include any defects, condition, and reason for selling." 
+                        rows="5"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        required
+                    ></textarea>
+                    <p class="text-xs text-gray-500 mt-1">Detailed descriptions help sell faster</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+                        <select 
+                            id="category" 
+                            name="category" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                            required
+                        >
+                            <option value="">Select a category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="books">Books & Textbooks</option>
+                            <option value="furniture">Furniture</option>
+                            <option value="clothing">Clothing & Shoes</option>
+                            <option value="sports">Sports & Equipment</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Condition *</label>
+                        <select 
+                            id="condition" 
+                            name="condition" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                            required
+                        >
+                            <option value="">Select condition</option>
+                            <option value="mint">Mint (Like New)</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="good">Good</option>
+                            <option value="fair">Fair</option>
+                            <option value="poor">Poor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Location *</label>
+                    <input 
+                        type="text" 
+                        id="location" 
+                        name="location" 
+                        placeholder="e.g., Main Campus, North Dorm" 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- Section 2: Images -->
+            <div class="mb-8 pb-8 border-b border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Photos</h2>
+                
+                <div class="upload-area p-8 text-center" id="uploadArea">
+                    <input type="file" id="imageInput" multiple accept="image/*" style="display: none;">
+                    <i class="fas fa-cloud-upload-alt text-amber-600 text-4xl mb-4 block"></i>
+                    <p class="text-gray-900 font-medium mb-1">Drag photos here or click to browse</p>
+                    <p class="text-gray-500 text-sm">JPG, PNG up to 10MB each (Max 5 photos)</p>
+                </div>
+
+                <div id="imagePreview" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                    <!-- Image previews will be added here -->
+                </div>
+                <p class="text-xs text-gray-500 mt-2">High quality photos = faster sales!</p>
+            </div>
+
+            <!-- Section 3: Pricing -->
+            <div class="mb-8 pb-8 border-b border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Price</h2>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Price *</label>
+                    <div class="flex gap-2">
+                        <span class="px-4 py-3 bg-gray-200 rounded-lg text-gray-700 font-medium">$</span>
+                        <input 
+                            type="number" 
+                            id="price" 
+                            name="price" 
+                            placeholder="0.00" 
+                            step="0.01" 
+                            min="0"
+                            class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                            required
+                        >
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">Set a reasonable price - competitively priced items sell faster</p>
+                </div>
+
+                <div>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" id="negotiable" name="negotiable" class="w-4 h-4 accent-amber-600">
+                        <span class="text-gray-700">Price is negotiable</span>
+                    </label>
+                    <p class="text-xs text-gray-500 mt-1 ml-7">Buyers can make offers</p>
+                </div>
+            </div>
+
+            <!-- Section 4: Review -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Review Your Listing</h2>
+                
+                <div id="reviewSection" class="bg-gray-50 rounded-lg p-6 border border-gray-200 mb-6">
+                    <div class="space-y-3">
+                        <div><strong>Title:</strong> <span id="reviewTitle" class="text-gray-600">-</span></div>
+                        <div><strong>Category:</strong> <span id="reviewCategory" class="text-gray-600">-</span></div>
+                        <div><strong>Price:</strong> <span id="reviewPrice" class="text-amber-600 font-bold">-</span></div>
+                        <div><strong>Condition:</strong> <span id="reviewCondition" class="text-gray-600">-</span></div>
+                        <div><strong>Location:</strong> <span id="reviewLocation" class="text-gray-600">-</span></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-6">
+                    <input type="checkbox" id="terms" name="terms" class="w-4 h-4 accent-amber-600" required>
+                    <label for="terms" class="text-gray-700 text-sm">
+                        I agree that my listing complies with Campus Mart's community guidelines
+                    </label>
+                </div>
+
+                <div class="flex gap-4">
+                    <button type="button" onclick="history.back()" class="flex-1 px-6 py-3 border-2 border-gray-300 text-gray-700 font-bold rounded-lg hover:bg-gray-50 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 px-6 py-3 bg-amber-600 text-white font-bold rounded-lg hover:bg-amber-700 transition">
+                        <i class="fas fa-check mr-2"></i>Post Listing
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        // Check auth and role before anything else
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = auth.getCurrentUser();
+            
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            document.getElementById('userName').textContent = user.name?.split(' ')[0] || 'User';
+            
+            // Only sellers can create listings - redirect non-sellers
+            if (user.role !== 'SELLER') {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+            
+            // User is logged in as seller - load the page
+            await loadCategories();
+        });
+
+        async function loadCategories() {
+            try {
+                const categories = await api.getCategories();
+                const categorySelect = document.getElementById('category');
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.name.toLowerCase();
+                    option.textContent = cat.name;
+                    categorySelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        const form = document.getElementById('createListingForm');
+        const uploadArea = document.getElementById('uploadArea');
+        const imageInput = document.getElementById('imageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        let uploadedImages = [];
+
+        // File upload handling
+        uploadArea.addEventListener('click', () => imageInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        imageInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            if (uploadedImages.length + files.length > 5) {
+                utils.showToast('Maximum 5 photos allowed', 'warning');
+                return;
+            }
+
+            Array.from(files).forEach(file => {
+                if (file.size > 10 * 1024 * 1024) {
+                    utils.showToast('File size must be less than 10MB', 'warning');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = {
+                        name: file.name,
+                        data: e.target.result
+                    };
+                    uploadedImages.push(img);
+                    displayImagePreview();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function displayImagePreview() {
+            imagePreview.innerHTML = '';
+            uploadedImages.forEach((img, index) => {
+                const div = document.createElement('div');
+                div.className = 'relative bg-gray-200 rounded-lg overflow-hidden h-24';
+                div.innerHTML = `
+                    <img src="${img.data}" alt="Preview ${index}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeImage(${index})" class="absolute top-1 right-1 bg-red-500 text-white p-1 rounded hover:bg-red-600">
+                        <i class="fas fa-trash text-xs"></i>
+                    </button>
+                `;
+                imagePreview.appendChild(div);
+            });
+        }
+
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            displayImagePreview();
+        }
+
+        // Update review section as user types
+        document.getElementById('title').addEventListener('input', (e) => {
+            document.getElementById('reviewTitle').textContent = e.target.value || '-';
+        });
+
+        document.getElementById('category').addEventListener('change', (e) => {
+            document.getElementById('reviewCategory').textContent = e.target.value || '-';
+        });
+
+        document.getElementById('price').addEventListener('input', (e) => {
+            document.getElementById('reviewPrice').textContent = e.target.value ? `$${parseFloat(e.target.value).toFixed(2)}` : '-';
+        });
+
+        document.getElementById('condition').addEventListener('change', (e) => {
+            document.getElementById('reviewCondition').textContent = e.target.value || '-';
+        });
+
+        document.getElementById('location').addEventListener('input', (e) => {
+            document.getElementById('reviewLocation').textContent = e.target.value || '-';
+        });
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('title').value;
+            const description = document.getElementById('description').value;
+            const category = document.getElementById('category').value;
+            const condition = document.getElementById('condition').value;
+            const location = document.getElementById('location').value;
+            const price = document.getElementById('price').value;
+            const negotiable = document.getElementById('negotiable').checked;
+            const terms = document.getElementById('terms').checked;
+
+            // Validation
+            if (!title || !description || !category || !condition || !location || !price) {
+                utils.showToast('Please fill in all required fields', 'warning');
+                return;
+            }
+
+            if (!terms) {
+                utils.showToast('Please agree to community guidelines', 'warning');
+                return;
+            }
+
+            try {
+                utils.showLoader('Creating listing...');
+                
+                // Prepare form data
+                const listingData = {
+                    title,
+                    description,
+                    category,
+                    conditionStatus: condition,
+                    location,
+                    price: parseFloat(price),
+                    negotiable,
+                    images: uploadedImages.length > 0 ? uploadedImages.map(img => img.data) : []
+                };
+
+                const response = await api.createListing(listingData);
+                
+                utils.hideLoader();
+                utils.showToast('Listing created successfully!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'seller-dashboard.html';
+                }, 1000);
+            } catch (error) {
+                utils.hideLoader();
+                utils.showToast(error.message || 'Failed to create listing', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

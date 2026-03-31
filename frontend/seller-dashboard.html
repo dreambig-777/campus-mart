@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard | Campus Mart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
+                        <i class="fas fa-store text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">Campus<span class="text-amber-500">Mart</span></span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <span id="userName" class="text-gray-700 font-medium"></span>
+                    <a href="create-listing.html" class="bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700">
+                        <i class="fas fa-plus mr-2"></i>New Listing
+                    </a>
+                    <button onclick="auth.logout()" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Pending Approval Notice -->
+        <div id="pending-notice" class="hidden bg-orange-50 border border-orange-200 rounded-lg p-4 mb-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-clock text-orange-600"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-orange-800">Account Pending Approval</h3>
+                    <p class="text-sm text-orange-600">Your seller account is awaiting admin approval. You'll be able to create listings once approved.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <!-- Sales Stats -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Total Sales</p>
+                        <p class="text-3xl font-bold text-green-600" id="totalSales">0</p>
+                    </div>
+                    <i class="fas fa-chart-line text-4xl text-green-200"></i>
+                </div>
+            </div>
+
+            <!-- Revenue -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Total Revenue</p>
+                        <p class="text-3xl font-bold text-blue-600" id="totalRevenue">$0</p>
+                    </div>
+                    <i class="fas fa-wallet text-4xl text-blue-200"></i>
+                </div>
+            </div>
+
+            <!-- Active Listings -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Active Listings</p>
+                        <p class="text-3xl font-bold text-purple-600" id="activeListings">0</p>
+                    </div>
+                    <i class="fas fa-shopping-bag text-4xl text-purple-200"></i>
+                </div>
+            </div>
+
+            <!-- Rating -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Average Rating</p>
+                        <p class="text-3xl font-bold text-yellow-600" id="avgRating">4.5</p>
+                    </div>
+                    <i class="fas fa-star text-4xl text-yellow-200"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Management -->
+        <div class="bg-white rounded-lg shadow mb-8">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold">My Listings</h2>
+                    <a href="create-listing.html" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                        <i class="fas fa-plus"></i> New Listing
+                    </a>
+                </div>
+            </div>
+            <div class="p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-3 px-4">Product</th>
+                                <th class="text-left py-3 px-4">Price</th>
+                                <th class="text-left py-3 px-4">Status</th>
+                                <th class="text-left py-3 px-4">Views</th>
+                                <th class="text-left py-3 px-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listingsTable">
+                            <tr class="border-b hover:bg-gray-50">
+                                <td colspan="5" class="text-center py-8 text-gray-500">Loading listings...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="bg-white rounded-lg shadow">
+            <div class="p-6 border-b">
+                <h2 class="text-xl font-bold">Recent Sales</h2>
+            </div>
+            <div class="p-6">
+                <div class="space-y-4" id="recentSales">
+                    <p class="text-gray-500 text-center py-8">Loading sales data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        let currentUser = null;
+
+        async function initialize() {
+            currentUser = auth.getCurrentUser();
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (currentUser.role !== 'SELLER' && currentUser.role !== 'ADMIN') {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            // Check if seller is approved
+            if (currentUser.role === 'SELLER' && currentUser.isApproved === false) {
+                document.getElementById('pending-notice').classList.remove('hidden');
+            }
+
+            auth.updateAuthUI();
+            document.getElementById('userName').textContent = currentUser.name?.split(' ')[0] || 'User';
+
+            await loadSellerStats();
+            await loadSellerListings();
+            await loadRecentSales();
+        }
+
+        async function loadSellerStats() {
+            try {
+                const stats = await api.getSellerStats(currentUser.id);
+                document.getElementById('totalSales').textContent = stats.totalSales || 0;
+                document.getElementById('totalRevenue').textContent = '$' + (stats.totalEarnings || 0).toFixed(2);
+                document.getElementById('activeListings').textContent = stats.activeListings || 0;
+                document.getElementById('avgRating').textContent = (stats.rating || 0).toFixed(1);
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function loadSellerListings() {
+            try {
+                const listings = await api.getSellerListings(currentUser.id);
+                const table = document.getElementById('listingsTable');
+                
+                if (!listings || listings.length === 0) {
+                    table.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-gray-500">No listings yet. <a href="create-listing.html" class="text-blue-500 hover:underline">Create one!</a></td></tr>';
+                    return;
+                }
+
+                table.innerHTML = listings.map(listing => {
+                    const imageUrl = listing.images && listing.images.length > 0 
+                        ? listing.images[0] 
+                        : 'https://via.placeholder.com/50x50?text=No+Image';
+                    const statusClass = listing.status === 'active' 
+                        ? 'bg-green-100 text-green-800' 
+                        : listing.status === 'sold' 
+                            ? 'bg-blue-100 text-blue-800'
+                            : 'bg-gray-100 text-gray-800';
+                    
+                    return `
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="py-3 px-4">
+                            <div class="flex items-center gap-3">
+                                <img src="${imageUrl}" class="w-10 h-10 rounded object-cover bg-gray-200" alt="" onerror="this.src='https://via.placeholder.com/50x50?text=No+Image'">
+                                <span class="font-medium">${listing.title || 'Untitled'}</span>
+                            </div>
+                        </td>
+                        <td class="py-3 px-4">$${(listing.price || 0).toFixed(2)}</td>
+                        <td class="py-3 px-4">
+                            <span class="px-3 py-1 rounded text-sm ${statusClass}">
+                                ${listing.status || 'unknown'}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4">${listing.views || 0}</td>
+                        <td class="py-3 px-4">
+                            <button onclick="editListing(${listing.id})" class="text-blue-500 hover:text-blue-700">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="deleteListing(${listing.id})" class="text-red-500 hover:text-red-700 ml-2">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `}).join('');
+            } catch (error) {
+                console.error('Error loading listings:', error);
+                document.getElementById('listingsTable').innerHTML = '<tr><td colspan="5" class="text-center py-8 text-red-500">Failed to load listings</td></tr>';
+            }
+        }
+
+        async function loadRecentSales() {
+            const container = document.getElementById('recentSales');
+            try {
+                const sales = await api.getSellerOrders();
+                console.log('Seller orders received:', sales);
+                
+                if (!sales || sales.length === 0) {
+                    container.innerHTML = '<p class="text-gray-500 text-center py-8">No sales yet</p>';
+                    return;
+                }
+
+                container.innerHTML = sales.slice(0, 5).map(sale => `
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                        <div>
+                            <p class="font-medium">${sale.items && sale.items[0] ? sale.items[0].title : 'Item'}</p>
+                            <p class="text-sm text-gray-500">Buyer: ${sale.buyerName || 'Unknown'}</p>
+                            <p class="text-xs text-gray-400">${sale.paymentMethod || ''} - ${sale.meetingLocation || ''}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-green-600">+$${(sale.totalAmount || 0).toFixed(2)}</p>
+                            <span class="px-2 py-1 text-xs rounded ${sale.status === 'pending' ? 'bg-yellow-100 text-yellow-800' : sale.status === 'confirmed' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">${sale.status || 'pending'}</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading sales:', error);
+                container.innerHTML = '<p class="text-gray-500 text-center py-8 text-red-500">Error loading sales. Please refresh.</p>';
+            }
+        }
+
+        function editListing(id) {
+            window.location.href = `create-listing.html?id=${id}`;
+        }
+
+        async function deleteListing(id) {
+            if (confirm('Delete this listing?')) {
+                try {
+                    await api.deleteListing(id);
+                    loadSellerListings();
+                } catch (error) {
+                    alert('Error deleting listing: ' + error.message);
+                }
+            }
+        }
+
+        initialize();
+    </script>
+</body>
+</html>

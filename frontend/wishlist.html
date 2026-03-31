@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - Campus Mart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+        * { font-family: 'DM Sans', sans-serif; }
+        .wishlist-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .wishlist-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
+                        <i class="fas fa-store text-white text-lg"></i>
+                    </div>
+                    <span class="font-bold text-xl hidden sm:inline text-gray-900">Campus<span class="text-amber-500">Mart</span></span>
+                </a>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="listings.html" class="text-gray-600 hover:text-gray-900 transition">
+                        <i class="fas fa-search mr-2"></i>Browse
+                    </a>
+                    <a href="dashboard.html" class="text-gray-600 hover:text-gray-900 transition">
+                        <i class="fas fa-th-large mr-2"></i>Dashboard
+                    </a>
+                    <a href="profile.html" class="flex items-center space-x-2 text-gray-700 hover:text-amber-500 transition">
+                        <i class="fas fa-user-circle text-2xl"></i>
+                        <span id="userName" class="font-medium hidden sm:inline"></span>
+                    </a>
+                    <button onclick="auth.logout()" class="text-red-500 hover:text-red-600 transition">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex items-center gap-2 text-sm text-gray-600">
+            <a href="index.html" class="hover:text-amber-600">Home</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="dashboard.html" class="hover:text-amber-600">Dashboard</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="text-gray-900 font-medium">My Wishlist</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h1 class="text-4xl font-bold text-gray-900 mb-2 flex items-center gap-3">
+                        <i class="fas fa-heart text-red-500"></i>My Wishlist
+                    </h1>
+                    <p class="text-gray-600">Items you've saved and want to remember</p>
+                </div>
+                <span id="itemCount" class="px-4 py-2 bg-amber-100 text-amber-800 font-bold rounded-lg">
+                    0 items
+                </span>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Sort By</label>
+                    <select id="sortFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="newest">Newest First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                    <select id="categoryFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Price Range</label>
+                    <select id="priceFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="">All Prices</option>
+                        <option value="0-50">$0 - $50</option>
+                        <option value="50-100">$50 - $100</option>
+                        <option value="100-250">$100 - $250</option>
+                        <option value="250+">$250+</option>
+                    </select>
+                </div>
+
+                <div class="flex items-end">
+                    <button onclick="resetFilters()" class="w-full px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition font-medium">
+                        <i class="fas fa-redo mr-2"></i>Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="text-center py-16">
+            <i class="fas fa-spinner fa-spin text-amber-500 text-5xl mb-4 block"></i>
+            <p class="text-gray-600 font-medium">Loading your wishlist...</p>
+        </div>
+
+        <!-- Wishlist Items -->
+        <div id="wishlistContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 hidden">
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center py-16 hidden">
+            <i class="fas fa-heart text-6xl text-gray-300 mb-4 block"></i>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Your wishlist is empty</h3>
+            <p class="text-gray-600 mb-8">Start saving items to keep track of things you love!</p>
+            <a href="listings.html" class="inline-block px-8 py-3 bg-amber-600 text-white font-bold rounded-lg hover:bg-amber-700 transition">
+                <i class="fas fa-search mr-2"></i>Browse Listings
+            </a>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        if (!auth.ensureLoggedIn()) {
+            throw new Error('Not logged in');
+        }
+
+        const user = auth.getCurrentUser();
+        if (user) {
+            document.getElementById('userName').textContent = user.name?.split(' ')[0] || 'User';
+        }
+
+        let wishlistItems = [];
+
+        async function loadWishlist() {
+            try {
+                const response = await api.getWishlist();
+                wishlistItems = response || [];
+                document.getElementById('loadingState').classList.add('hidden');
+                
+                if (wishlistItems.length === 0) {
+                    document.getElementById('emptyState').classList.remove('hidden');
+                } else {
+                    document.getElementById('wishlistContainer').classList.remove('hidden');
+                    await loadCategories();
+                    applyFilters();
+                }
+            } catch (error) {
+                console.error('Error loading wishlist:', error);
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('emptyState').classList.remove('hidden');
+                utils.showToast('Failed to load wishlist', 'error');
+            }
+        }
+
+        async function loadCategories() {
+            try {
+                const categories = await api.getCategories();
+                const select = document.getElementById('categoryFilter');
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.name.toLowerCase();
+                    option.textContent = cat.name;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return 'Recently';
+            const date = new Date(dateStr);
+            const now = new Date();
+            const diff = now - date;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            
+            if (days === 0) return 'Today';
+            if (days === 1) return 'Yesterday';
+            if (days < 7) return `${days} days ago`;
+            if (days < 30) return `${Math.floor(days / 7)} weeks ago`;
+            return date.toLocaleDateString();
+        }
+
+        function renderWishlist(items) {
+            const container = document.getElementById('wishlistContainer');
+            const countEl = document.getElementById('itemCount');
+            
+            countEl.textContent = `${items.length} item${items.length !== 1 ? 's' : ''}`;
+            container.innerHTML = '';
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'wishlist-card bg-white rounded-lg overflow-hidden border border-gray-200';
+                
+                card.innerHTML = `
+                    <div class="relative h-48 bg-gray-200 overflow-hidden cursor-pointer" onclick="window.location.href='listing-detail.html?id=${item.listingId}'">
+                        <img src="https://via.placeholder.com/400x300?text=${encodeURIComponent(item.listingTitle || 'Item')}" alt="${item.listingTitle}" class="w-full h-full object-cover">
+                        <div class="absolute top-3 right-3 bg-white rounded-full p-2 shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-heart text-red-500 text-lg"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-3">
+                            <span class="inline-block px-2 py-1 bg-black/70 text-white text-xs rounded font-medium">
+                                <i class="fas fa-clock mr-1"></i>${formatDate(item.addedAt)}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-900 truncate mb-2 cursor-pointer hover:text-amber-600" onclick="window.location.href='listing-detail.html?id=${item.listingId}'">
+                            ${item.listingTitle || 'Untitled Item'}
+                        </h3>
+                        <p class="text-amber-600 font-bold text-lg mb-3">$${(item.price || 0).toFixed(2)}</p>
+                        <div class="flex gap-2">
+                            <button onclick="viewItem(${item.listingId})" class="flex-1 px-3 py-2 border border-amber-600 text-amber-600 rounded-lg hover:bg-amber-50 transition text-sm font-medium">
+                                <i class="fas fa-eye mr-1"></i>View
+                            </button>
+                            <button onclick="removeFromWishlist(${item.id})" class="flex-1 px-3 py-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition text-sm font-medium">
+                                <i class="fas fa-trash mr-1"></i>Remove
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function applyFilters() {
+            let filtered = [...wishlistItems];
+
+            const category = document.getElementById('categoryFilter').value;
+            const price = document.getElementById('priceFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+
+            if (category) {
+                filtered = filtered.filter(item => 
+                    (item.category || '').toLowerCase() === category.toLowerCase()
+                );
+            }
+
+            if (price) {
+                if (price === '0-50') filtered = filtered.filter(item => item.price >= 0 && item.price <= 50);
+                else if (price === '50-100') filtered = filtered.filter(item => item.price > 50 && item.price <= 100);
+                else if (price === '100-250') filtered = filtered.filter(item => item.price > 100 && item.price <= 250);
+                else if (price === '250+') filtered = filtered.filter(item => item.price > 250);
+            }
+
+            if (sort === 'price-low') filtered.sort((a, b) => (a.price || 0) - (b.price || 0));
+            else if (sort === 'price-high') filtered.sort((a, b) => (b.price || 0) - (a.price || 0));
+            else if (sort === 'oldest') filtered.sort((a, b) => new Date(a.addedAt) - new Date(b.addedAt));
+            else filtered.sort((a, b) => new Date(b.addedAt) - new Date(a.addedAt));
+
+            renderWishlist(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('priceFilter').value = '';
+            document.getElementById('sortFilter').value = 'newest';
+            applyFilters();
+        }
+
+        function viewItem(listingId) {
+            window.location.href = `listing-detail.html?id=${listingId}`;
+        }
+
+        async function removeFromWishlist(wishlistId) {
+            try {
+                await api.removeFromWishlist(wishlistId);
+                wishlistItems = wishlistItems.filter(item => item.id !== wishlistId);
+                applyFilters();
+                utils.showToast('Item removed from wishlist', 'success');
+                
+                if (wishlistItems.length === 0) {
+                    document.getElementById('wishlistContainer').classList.add('hidden');
+                    document.getElementById('emptyState').classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error removing from wishlist:', error);
+                utils.showToast('Failed to remove item', 'error');
+            }
+        }
+
+        document.getElementById('sortFilter').addEventListener('change', applyFilters);
+        document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+        document.getElementById('priceFilter').addEventListener('change', applyFilters);
+
+        function logout() {
+            auth.logout();
+        }
+
+        document.addEventListener('DOMContentLoaded', loadWishlist);
+    </script>
+</body>
+</html>

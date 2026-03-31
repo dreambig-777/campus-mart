@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Listings - Campus Mart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+        * { font-family: 'DM Sans', sans-serif; }
+        .listing-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .listing-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
+                        <i class="fas fa-store text-white text-lg"></i>
+                    </div>
+                    <span class="font-bold text-xl hidden sm:inline text-gray-900">Campus<span class="text-amber-500">Mart</span></span>
+                </a>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-600 hover:text-gray-900 transition">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <div id="userMenu" class="flex items-center space-x-4">
+                        <a href="cart.html" class="text-gray-600 hover:text-amber-600">
+                            <i class="fas fa-shopping-cart"></i>
+                        </a>
+                        <a href="wishlist.html" class="text-gray-600 hover:text-red-500">
+                            <i class="fas fa-heart"></i>
+                        </a>
+                        <a href="profile.html" class="flex items-center space-x-2 text-gray-700 hover:text-amber-500 transition">
+                            <i class="fas fa-user-circle text-2xl"></i>
+                            <span id="userName" class="font-medium hidden sm:inline"></span>
+                        </a>
+                        <button onclick="auth.logout()" class="text-red-500 hover:text-red-600 transition">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                    <div id="guestMenu" class="flex items-center space-x-4 hidden">
+                        <a href="login.html" class="text-gray-600 hover:text-gray-900">Login</a>
+                        <a href="register.html" class="bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search & Filter Section -->
+    <div class="bg-white border-b border-gray-200 sticky top-20 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="space-y-6">
+                <!-- Search Bar -->
+                <div class="flex gap-4">
+                    <div class="flex-1 relative">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input 
+                            id="searchInput" 
+                            type="text" 
+                            placeholder="Search for items..." 
+                            class="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        >
+                    </div>
+                </div>
+
+                <!-- Filters Row -->
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                        <select id="categoryFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Condition</label>
+                        <select id="conditionFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="">All Conditions</option>
+                            <option value="Like New">Like New</option>
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good">Good</option>
+                            <option value="Fair">Fair</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Price Range</label>
+                        <select id="priceFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="">All Prices</option>
+                            <option value="0-50">$0 - $50</option>
+                            <option value="50-100">$50 - $100</option>
+                            <option value="100-250">$100 - $250</option>
+                            <option value="250+">$250+</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Sort By</label>
+                        <select id="sortFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="newest">Newest</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="popular">Most Popular</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-end">
+                        <button onclick="resetFilters()" class="w-full px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition font-medium">
+                            <i class="fas fa-redo mr-2"></i>Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Results count -->
+        <div class="flex items-center justify-between mb-6">
+            <p class="text-gray-600" id="resultsCount">Loading...</p>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loader" class="text-center py-12 hidden">
+            <i class="fas fa-spinner fa-spin text-amber-600 text-4xl mb-4 block"></i>
+            <p class="text-gray-600 font-medium">Loading listings...</p>
+        </div>
+
+        <!-- Listings Grid -->
+        <div id="listingsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        </div>
+
+        <!-- No Results State -->
+        <div id="noResults" class="text-center py-16 hidden">
+            <i class="fas fa-inbox text-gray-400 text-5xl mb-4 block"></i>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">No listings found</h3>
+            <p class="text-gray-600 mb-6">Try adjusting your filters or search terms</p>
+            <button onclick="resetFilters()" class="bg-amber-600 text-white px-6 py-3 rounded-lg hover:bg-amber-700 transition">
+                Clear Filters
+            </button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        auth.updateAuthUI();
+        
+        const user = auth.getCurrentUser();
+        if (user) {
+            document.getElementById('userName').textContent = user.name?.split(' ')[0] || 'User';
+        }
+
+        let allListings = [];
+        let currentListings = [];
+
+        async function loadListings() {
+            try {
+                document.getElementById('loader').classList.remove('hidden');
+                document.getElementById('listingsContainer').classList.add('hidden');
+                document.getElementById('noResults').classList.add('hidden');
+                
+                const urlParams = new URLSearchParams(window.location.search);
+                const categoryParam = urlParams.get('category');
+                
+                let listings;
+                if (categoryParam) {
+                    listings = await api.getListingsByCategory(categoryParam);
+                    document.getElementById('categoryFilter').value = categoryParam.toLowerCase();
+                } else {
+                    listings = await api.getListings();
+                }
+                
+                allListings = listings || [];
+                currentListings = [...allListings];
+                document.getElementById('loader').classList.add('hidden');
+                document.getElementById('listingsContainer').classList.remove('hidden');
+                renderListings(currentListings);
+            } catch (error) {
+                console.error('Error loading listings:', error);
+                document.getElementById('loader').classList.add('hidden');
+                document.getElementById('listingsContainer').classList.remove('hidden');
+                // Show error in container
+                document.getElementById('listingsContainer').innerHTML = `
+                    <div class="col-span-full text-center py-12 text-gray-500">
+                        <i class="fas fa-exclamation-triangle text-4xl text-red-400 mb-4"></i>
+                        <p class="font-medium">Failed to load listings</p>
+                        <p class="text-sm mt-2">Please make sure the backend server is running on port 8080</p>
+                        <button onclick="loadListings()" class="mt-4 px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700">
+                            <i class="fas fa-redo mr-2"></i>Retry
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        async function loadCategoryFilter() {
+            try {
+                const categories = await api.getCategories();
+                const categorySelect = document.getElementById('categoryFilter');
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.name.toLowerCase();
+                    option.textContent = cat.name;
+                    categorySelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        function renderListings(listings) {
+            const container = document.getElementById('listingsContainer');
+            const resultsCount = document.getElementById('resultsCount');
+            
+            resultsCount.textContent = `${listings.length} listing${listings.length !== 1 ? 's' : ''} found`;
+            container.innerHTML = '';
+
+            if (listings.length === 0) {
+                document.getElementById('noResults').classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('noResults').classList.add('hidden');
+
+            listings.forEach(listing => {
+                const card = document.createElement('div');
+                card.className = 'listing-card bg-white rounded-lg overflow-hidden border border-gray-200 cursor-pointer hover:border-amber-500 hover:shadow-lg transition-all';
+                card.onclick = () => window.location.href = `listing-detail.html?id=${listing.id}`;
+                
+                let imageUrl = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop';
+                if (listing.images && listing.images.length > 0) {
+                    imageUrl = listing.images[0];
+                }
+                
+                card.innerHTML = `
+                    <div class="relative h-48 bg-gray-200 overflow-hidden">
+                        <img src="${imageUrl}" alt="${listing.title}" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop'">
+                        <button onclick="event.stopPropagation(); toggleWishlist(${listing.id})" class="absolute top-3 right-3 bg-white rounded-full p-2 shadow-sm hover:shadow-md transition cursor-pointer z-10">
+                            <i class="far fa-heart text-gray-400 hover:text-red-500 text-lg"></i>
+                        </button>
+                        ${listing.status !== 'active' ? '<div class="absolute inset-0 bg-black/50 flex items-center justify-center"><span class="text-white font-bold">SOLD</span></div>' : ''}
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-900 truncate mb-2">${listing.title || 'Untitled'}</h3>
+                        <p class="text-amber-600 font-bold text-lg mb-3">$${(listing.price || 0).toFixed(2)}</p>
+                        <div class="flex items-center justify-between text-sm text-gray-600 mb-3">
+                            <span>${listing.sellerName || 'Unknown'}</span>
+                            <div class="flex items-center gap-1">
+                                <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                <span>${(listing.sellerRating || 0).toFixed(1)}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="inline-block px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded capitalize">${listing.conditionStatus || 'Good'}</span>
+                            <span class="text-xs text-gray-500">${listing.views || 0} views</span>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function applyFilters() {
+            let filtered = [...allListings];
+
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            if (search) {
+                filtered = filtered.filter(l => 
+                    (l.title || '').toLowerCase().includes(search) || 
+                    (l.description || '').toLowerCase().includes(search)
+                );
+            }
+
+            const category = document.getElementById('categoryFilter').value;
+            if (category) {
+                filtered = filtered.filter(l => (l.category || '').toLowerCase() === category);
+            }
+
+            const condition = document.getElementById('conditionFilter').value;
+            if (condition) {
+                filtered = filtered.filter(l => (l.conditionStatus || '').toLowerCase() === condition.toLowerCase());
+            }
+
+            const price = document.getElementById('priceFilter').value;
+            if (price) {
+                if (price === '0-50') filtered = filtered.filter(l => l.price >= 0 && l.price <= 50);
+                else if (price === '50-100') filtered = filtered.filter(l => l.price > 50 && l.price <= 100);
+                else if (price === '100-250') filtered = filtered.filter(l => l.price > 100 && l.price <= 250);
+                else if (price === '250+') filtered = filtered.filter(l => l.price > 250);
+            }
+
+            const sort = document.getElementById('sortFilter').value;
+            if (sort === 'price-low') filtered.sort((a, b) => (a.price || 0) - (b.price || 0));
+            else if (sort === 'price-high') filtered.sort((a, b) => (b.price || 0) - (a.price || 0));
+            else if (sort === 'popular') filtered.sort((a, b) => (b.views || 0) - (a.views || 0));
+            else filtered.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+            currentListings = filtered;
+            renderListings(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('conditionFilter').value = '';
+            document.getElementById('priceFilter').value = '';
+            document.getElementById('sortFilter').value = 'newest';
+            applyFilters();
+        }
+
+        async function toggleWishlist(listingId) {
+            if (!auth.isLoggedIn()) {
+                utils.showToast('Please login to add to wishlist', 'warning');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            try {
+                await api.addToWishlist(listingId);
+                utils.showToast('Added to wishlist!', 'success');
+            } catch (error) {
+                console.error('Error adding to wishlist:', error);
+                utils.showToast('Failed to add to wishlist', 'error');
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('input', utils.debounce(applyFilters, 300));
+        document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+        document.getElementById('conditionFilter').addEventListener('change', applyFilters);
+        document.getElementById('priceFilter').addEventListener('change', applyFilters);
+        document.getElementById('sortFilter').addEventListener('change', applyFilters);
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = auth.getCurrentUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.name?.split(' ')[0] || 'User';
+                document.getElementById('userMenu').classList.remove('hidden');
+                document.getElementById('guestMenu').classList.add('hidden');
+            } else {
+                document.getElementById('userMenu').classList.add('hidden');
+                document.getElementById('guestMenu').classList.remove('hidden');
+            }
+            await loadCategoryFilter();
+            await loadListings();
+        });
+    </script>
+</body>
+</html>

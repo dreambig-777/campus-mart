@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Campus Mart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+        * { font-family: 'DM Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-lg border-b-2 border-amber-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition">
+                    <div class="w-10 h-10 bg-gradient-to-br from-amber-600 to-amber-700 rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-xs">UMaT</span>
+                    </div>
+                    <div>
+                        <h1 class="font-black text-lg text-gray-900 leading-tight">Campus<span class="text-amber-600">Mart</span></h1>
+                    </div>
+                </a>
+                <div class="flex items-center space-x-4">
+                    <a href="dashboard.html" class="text-gray-600 hover:text-amber-600 transition">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">Shopping Cart</h1>
+        
+        <div id="cart-empty" class="hidden text-center py-16">
+            <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-4"></i>
+            <h2 class="text-xl font-semibold text-gray-700 mb-2">Your cart is empty</h2>
+            <p class="text-gray-500 mb-6">Browse listings and add items to your cart</p>
+            <a href="listings.html" class="inline-block bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-amber-700 transition">
+                Browse Listings
+            </a>
+        </div>
+
+        <div id="cart-content" class="hidden">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Cart Items -->
+                <div class="lg:col-span-2">
+                    <div id="cart-items" class="space-y-4">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Order Summary</h3>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-gray-600">
+                                <span>Subtotal</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Items</span>
+                                <span id="item-count">0</span>
+                            </div>
+                            <hr class="my-2">
+                            <div class="flex justify-between text-xl font-bold text-gray-900">
+                                <span>Total</span>
+                                <span id="total">$0.00</span>
+                            </div>
+                        </div>
+
+                        <button id="checkout-btn" onclick="showCheckoutModal()" class="w-full bg-amber-600 text-white py-3 rounded-lg font-bold hover:bg-amber-700 transition">
+                            Proceed to Checkout
+                        </button>
+
+                        <button onclick="clearCart()" class="w-full mt-3 text-red-500 py-2 font-medium hover:text-red-600 transition">
+                            Clear Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-gray-900">Checkout</h2>
+                    <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <form id="checkout-form" onsubmit="placeOrder(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method</label>
+                            <select id="payment-method" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none" required>
+                                <option value="">Select payment method</option>
+                                <option value="cash">Cash on Delivery</option>
+                                <option value="mobile_money">Mobile Money</option>
+                                <option value="bank_transfer">Bank Transfer</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Meeting Location</label>
+                            <select id="meeting-location" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none" required>
+                                <option value="">Select meeting spot</option>
+                                <option value="library">University Library</option>
+                                <option value="cafeteria">Main Cafeteria</option>
+                                <option value="student_center">Student Center</option>
+                                <option value="hostel">Hostel Area</option>
+                                <option value="other">Other (specify below)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Additional Location Details</label>
+                            <input type="text" id="location-details" placeholder="e.g., Near the coffee shop" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Meeting Time</label>
+                            <input type="datetime-local" id="meeting-time" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-100 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-4 bg-amber-50 rounded-lg">
+                        <p class="text-sm text-amber-800">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            You'll receive a notification when the seller confirms your order. Meet at the agreed location to complete the transaction.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="w-full mt-6 bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition">
+                        Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check text-3xl text-green-600"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Order Placed!</h2>
+            <p class="text-gray-600 mb-6">Your order has been placed successfully. The seller will be notified and will confirm your order soon.</p>
+            <a href="dashboard.html" class="inline-block bg-amber-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-amber-700 transition">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        auth.ensureLoggedIn();
+
+        let cartItems = [];
+
+        async function loadCart() {
+            try {
+                const user = auth.getCurrentUser();
+                if (user.role === 'SELLER') {
+                    utils.showToast('Sellers cannot purchase items', 'warning');
+                    window.location.href = 'seller-dashboard.html';
+                    return;
+                }
+
+                const items = await api.getCart();
+                cartItems = items;
+
+                if (!items || items.length === 0) {
+                    document.getElementById('cart-empty').classList.remove('hidden');
+                    document.getElementById('cart-content').classList.add('hidden');
+                } else {
+                    document.getElementById('cart-empty').classList.add('hidden');
+                    document.getElementById('cart-content').classList.remove('hidden');
+                    renderCartItems(items);
+                    updateSummary(items);
+                }
+            } catch (error) {
+                console.error('Error loading cart:', error);
+                utils.showToast('Failed to load cart', 'error');
+            }
+        }
+
+        function renderCartItems(items) {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = items.map(item => {
+                let images = [];
+                try {
+                    images = item.imagesJson ? JSON.parse(item.imagesJson) : [];
+                } catch (e) {}
+                const imageUrl = images[0] || 'https://via.placeholder.com/150';
+                
+                return `
+                    <div class="bg-white rounded-xl shadow-md p-4 flex gap-4">
+                        <img src="${imageUrl}" alt="${item.title}" class="w-24 h-24 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h3 class="font-bold text-gray-900">${item.title}</h3>
+                            <p class="text-sm text-gray-500 mb-2">Seller: ${item.sellerName}</p>
+                            <p class="text-lg font-bold text-amber-600">$${parseFloat(item.price).toFixed(2)}</p>
+                        </div>
+                        <div class="flex flex-col justify-between items-end">
+                            <button onclick="removeFromCart(${item.listingId})" class="text-red-500 hover:text-red-600">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateSummary(items) {
+            const subtotal = items.reduce((sum, item) => sum + parseFloat(item.price) * item.quantity, 0);
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('item-count').textContent = items.length;
+            document.getElementById('total').textContent = `$${subtotal.toFixed(2)}`;
+        }
+
+        async function removeFromCart(listingId) {
+            try {
+                await api.removeFromCart(listingId);
+                utils.showToast('Item removed from cart', 'success');
+                loadCart();
+            } catch (error) {
+                utils.showToast('Failed to remove item', 'error');
+            }
+        }
+
+        async function clearCart() {
+            if (!confirm('Are you sure you want to clear your cart?')) return;
+            try {
+                await api.clearCart();
+                utils.showToast('Cart cleared', 'success');
+                loadCart();
+            } catch (error) {
+                utils.showToast('Failed to clear cart', 'error');
+            }
+        }
+
+        function showCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        async function placeOrder(event) {
+            event.preventDefault();
+            
+            const paymentMethod = document.getElementById('payment-method').value;
+            const meetingLocation = document.getElementById('meeting-location').value;
+            const locationDetails = document.getElementById('location-details').value;
+            const meetingTime = document.getElementById('meeting-time').value;
+
+            const fullLocation = locationDetails ? `${meetingLocation}: ${locationDetails}` : meetingLocation;
+
+            try {
+                await api.placeOrder(cartItems, paymentMethod, fullLocation, meetingTime);
+                closeCheckoutModal();
+                document.getElementById('success-modal').classList.remove('hidden');
+            } catch (error) {
+                utils.showToast('Failed to place order: ' + error.message, 'error');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCart);
+    </script>
+</body>
+</html>
